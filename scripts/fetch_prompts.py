@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """抓六类高热提示词库名单存 prompts/latest.md。大源2026-12-23批准自编。
-只抓名单（仓库/来源链接/星数），不抄付费库；去重入库由 Muse 延后30分钟做。"""
+只抓名单（仓库/来源链接/星数），不抄付费库；去重入库由 Muse 延后30分钟做。
+2026-12-23调词：办公/生活原OR查询返回0条，改 business prompts / awesome chatgpt prompts 实测有条目。"""
 import json, os, urllib.parse, urllib.request, datetime
 from zoneinfo import ZoneInfo
 CATEGORIES=[
  ("视频","video prompt OR text-to-video prompt OR ai video prompts"),
  ("生图","image prompt OR midjourney prompt OR stable diffusion prompt OR flux prompt"),
  ("写作","writing prompt OR ai writing prompts OR copywriting prompt"),
- ("办公","office prompt OR productivity prompt OR chatgpt prompts work"),
+ ("办公","business prompts"),
  ("编程","coding prompt OR code prompt OR developer prompt engineering"),
- ("生活","life prompt OR everyday chatgpt prompts OR awesome chatgpt prompts"),
+ ("生活","awesome chatgpt prompts"),
 ]
 def search(query,token):
     since=(datetime.date.today()-datetime.timedelta(days=180)).isoformat()
