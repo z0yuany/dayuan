@@ -1,0 +1,27 @@
+name: GitHub热榜抓取
+on:
+  schedule:
+    - cron: "0 16 * * *"  # UTC16:00 = 美西08:00(PST)/09:00(PDT)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: github-trending
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 抓热榜名单
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch_trending.py
+      - name: 存回仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trending/
+          git diff --cached --quiet || git commit -m "chore: GitHub热榜名单 $(date -u +%F)"
+          git push
