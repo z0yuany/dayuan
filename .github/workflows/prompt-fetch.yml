@@ -1,7 +1,7 @@
 name: 高热提示词抓取
 on:
   schedule:
-    - cron: "40 16 * * *"  # UTC16:40 = 美西08:40(PST)，Muse 09:10延后30分钟读
+    - cron: "10 17 * * *"  # UTC17:10 = 美西09:10(PST)，统一定时收集一起开抓
   workflow_dispatch: {}
 permissions:
   contents: write
