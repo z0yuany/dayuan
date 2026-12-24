@@ -1,7 +1,7 @@
 name: GitHub热榜抓取
 on:
   schedule:
-    - cron: "0 16 * * *"  # UTC16:00 = 美西08:00(PST)/09:00(PDT)
+    - cron: "10 17 * * *"  # UTC17:10 = 美西09:10(PST)，统一定时收集一起开抓
   workflow_dispatch: {}
 permissions:
   contents: write
